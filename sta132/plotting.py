@@ -65,12 +65,12 @@ def plot_frame(xz, connectivity, d, scale=1.0):
 
     xz:           (n_nodes, 2) coordinates [x, z] in metres
     connectivity: (n_elements, 2) integer node indices, STARTING AT ZERO
-    d:            1D vector [u1, w1, phi1, u2, w2, phi2, ...]; metres and radians
+    d:            1D vector [u1, w1, phi1, u2, w2, phi2, ...] in metres and radians
     scale:        magnification of plotted displacements
 
     Returns (fig, ax), so users can add annotations or save the figure.
     Uses linear axial and cubic Hermite transverse interpolation of nodal values.
-    Member-load deformation with zero endpoint motion is omitted.
+    Members with zero endpoint translations and rotations are drawn straight.
     """
     xz = np.asarray(xz, dtype=float)
     connectivity = np.asarray(connectivity)
