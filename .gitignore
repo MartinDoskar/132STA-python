@@ -1,0 +1,10 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[co]
+.venv/
+venv/
+.env
+
+# Notebook and test caches
+.ipynb_checkpoints/
+.pytest_cache/
