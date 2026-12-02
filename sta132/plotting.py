@@ -1,4 +1,4 @@
-"""Simple visualisation functions for 132STA truss and frame exercises."""
+"""Simple visualisation functions for 132STA exercises."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -128,4 +128,32 @@ def plot_frame(xz, connectivity, d, scale=1.0):
     ax.grid(alpha=0.2)
     ax.legend()
     fig.tight_layout()
+    return fig, ax
+
+
+def plot_mesh(xy, connectivity):
+    """Draw a 2D mesh with node and element numbers.
+
+    Pass node coordinates in metres and element connectivity as zero-based
+    node indices. Returns (fig, ax).
+    """
+    xy = np.asarray(xy)
+    fig, ax = plt.subplots(layout="constrained")
+    for element_number, node_indices in enumerate(connectivity, start=1):
+        corners = xy[np.asarray(node_indices)]
+        outline = np.vstack((corners, corners[0]))
+        ax.plot(*outline.T, color="0.35")
+        ax.text(*corners.mean(axis=0), f"Element {element_number}", ha="center", va="center")
+
+    ax.plot(*xy.T, "o", color="0.2", markersize=4)
+    for node_number, position in enumerate(xy, start=1):
+        ax.annotate(str(node_number), position, xytext=(5, 5), textcoords="offset points")
+
+    ax.set(
+        xlabel="x [m]",
+        ylabel="y [m]",
+        aspect="equal",
+        title=f"{len(xy)} nodes, {len(connectivity)} elements",
+    )
+    ax.margins(0.1)
     return fig, ax
