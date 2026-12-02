@@ -4,7 +4,8 @@ The beam element combines axial extension and bending in the local x-z plane.
 Members are straight and prismatic, with linear elasticity and small displacements.
 Coordinates are [x, z], with x positive to the right and z positive downwards.
 Global element displacements are ordered as [u_a, w_a, phi_a, u_b, w_b, phi_b].
-Rotations and end moments are positive counterclockwise, so phi = -dw/dx.
+Rotations and end moments are positive counterclockwise. In member coordinates,
+phi = -dw/dx for the local transverse deflection w.
 Member loads use local components and the undeformed actual member length.
 Uniform intensities are qx, qz; midpoint point-force components are fx, fz.
 Use a consistent system of units for all inputs and outputs.
